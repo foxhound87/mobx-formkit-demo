@@ -4,7 +4,7 @@ import _ from 'lodash';
 import { Tooltip } from '@mui/material';
 import { Eraser, RefreshCw, PlusCircle, XCircle, CheckCircle } from 'lucide-react';
 
-const iconMap: Record<string, React.ComponentType<{ size?: number }>> = {
+const iconMap: Record<string, React.ComponentType<any>> = {
   eraser: Eraser,
   refresh: RefreshCw,
   'plus-circle': PlusCircle,

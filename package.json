@@ -2,11 +2,11 @@
   "name": "mobx-react-form-demo",
   "version": "1.0.0",
   "description": "mobx-react-form-demo",
-  "main": "scripts/dev-server.js",
   "scripts": {
     "dev": "REACT_DEV=1 vite",
     "build": "npm run patch-react && vite build",
     "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
     "submodules:remove": "rm -rf modules/*",
     "submodules:fetch": "git submodule init && git submodule update --remote",
     "submodules:add": "npm run submodules:remove && npm run submodules:add:devtools && npm run submodules:add:form && npm run submodules:add:docs",
@@ -32,10 +32,10 @@
   "devDependencies": {
     "@types/mocha": "^10.0.1",
     "@types/node": "^18.14.4",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^6.0.2",
-    "typescript": "^4.9.5",
+    "typescript": "^5.9.2",
     "vite": "^8.0.16"
   },
   "dependencies": {
@@ -52,7 +52,7 @@
     "lucide-react": "^1.17.0",
     "mobx": "^6.8.0",
     "mobx-react": "^7.6.0",
-    "mobx-react-form": "^6.15.0",
+    "mobx-react-form": "^6.18.1",
     "mobx-react-form-devtools": "1.13.3",
     "postcss": "^8.5.15",
     "react": "^18.3.1",

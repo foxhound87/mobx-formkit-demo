@@ -134,7 +134,7 @@ const StepContent = observer(({ step, fields }) => {
   );
 });
 
-const ReviewCard = observer(({ title, icon: Icon, color, fields, values }) => (
+const ReviewCard = observer(({ title, icon: Icon, color, fields }) => (
   <div className={`rounded-xl border p-4 ${color}`}>
     <h3 className="text-sm font-semibold text-surface-700 mb-3 flex items-center gap-2">
       <Icon size={14} />
@@ -154,7 +154,7 @@ const ReviewCard = observer(({ title, icon: Icon, color, fields, values }) => (
 export default observer(({ form }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState(new Set());
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, Record<string, string>>>({});
   const [submitted, setSubmitted] = useState(false);
 
   const step1 = form.has('step1') ? form.$('step1') : null;
@@ -225,7 +225,7 @@ export default observer(({ form }) => {
   }
 
   // Values for review step
-  const reviewData = {};
+  const reviewData: Record<string, { fields: Array<[string, string | undefined]> }> = {};
   if (step1) {
     reviewData.step1 = {
       fields: [

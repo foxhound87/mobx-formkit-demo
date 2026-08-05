@@ -1,6 +1,6 @@
 import React from 'react';
 import { observer } from 'mobx-react';
-import { BookOpen, Terminal, DollarSign, ArrowUp, AlignLeft } from 'lucide-react';
+import { BookOpen, Terminal, DollarSign, ArrowUp, AlignLeft, Code } from 'lucide-react';
 import Input from '../inputs/SimpleInput';
 import FormControls from '../controls/FormControls';
 

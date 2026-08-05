@@ -1,36 +1,5 @@
-const formKeys = [
-  'login',
-  'registerSimple',
-  'validationDvr',
-  'validationVjf',
-  'validationAsync',
-  'validationZod',
-  'arrays',
-  'nestedFields',
-  'dynamicFieldsSelect',
-  'interceptors',
-  'observers',
-  'composer',
-  'bindingsDemo',
-  'reactiveComputed',
-  'crossValidation',
-  'nestedComposition',
-  'wizard',
-  'reactSelect',
-  'reactMultiSelect',
-  'registerMaterial',
-  'materialAdvanced',
-  'companySimple',
-  'companyWidgets',
-  'headlessUI',
-  'antd',
-  'aria',
-  'markdown',
-  'fileUpload',
-  'sortableList',
-  'bubbleErrors',
-];
+import { ALL_FORM_KEYS } from '../../../src/forms/seo';
 
 export default function onBeforePrerenderStart() {
-  return formKeys.map(key => `/form/${key}`);
+  return ALL_FORM_KEYS.map(key => `/form/${key}`);
 }
