@@ -1,0 +1,32 @@
+name: MobX Matrix
+on:
+  push:
+    branches:
+      - master
+      - mobx7
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mobx: [6, 7]
+    env:
+      # Rewrite ssh submodule URLs (git@github.com:...) to https for checkout
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: url.git@github.com:.insteadOf
+      GIT_CONFIG_VALUE_0: https://github.com/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Verify MobX ${{ matrix.mobx }}
+        run: bash scripts/verify-mobx-version.sh ${{ matrix.mobx }}

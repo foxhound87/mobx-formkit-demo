@@ -59,9 +59,9 @@ npm install --legacy-peer-deps
 npm run dev
 ```
 
-Then open `http://localhost:5173` (or the port shown in the terminal).
-
 > **Note:** Submodules are optional if you're only running the demo. Set `REACT_DEV=1` or use `MRF_SOURCE=node_modules` to use the published npm packages directly.
+
+> **MobX version:** the demo runs on **MobX 7** (`mobx@^7`, `mobx-react@^10`) by default. Both `mobx-react-form` and the demo support **MobX 6 & 7**. To verify the MobX 6 path run `npm run verify:mobx6` (or `npm run verify:mobx7` to re-check the default).
 
 ---
 

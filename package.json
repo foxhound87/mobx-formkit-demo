@@ -25,7 +25,9 @@
     "seo:robots": "node scripts/generate-robots.js",
     "seo:sitemap": "node scripts/generate-sitemap.js",
     "deploy": "npm run publish-static && cd build && rm -rf .git && git init && git commit --allow-empty -m \"update\" && git checkout -b gh-pages && git add . && git commit -am \"update\" && git push git@github.com:foxhound87/mobx-react-form-demo.git gh-pages --force",
-    "patch-react": "node scripts/patch-react-exports.js"
+    "patch-react": "node scripts/patch-react-exports.js",
+    "verify:mobx6": "bash scripts/verify-mobx-version.sh 6",
+    "verify:mobx7": "bash scripts/verify-mobx-version.sh 7"
   },
   "author": "Claudio Savino",
   "license": "MIT",
@@ -50,8 +52,8 @@
     "antd": "^4.24.16",
     "lodash": "^4.17.21",
     "lucide-react": "^1.17.0",
-    "mobx": "^6.8.0",
-    "mobx-react": "^7.6.0",
+    "mobx": "^7.0.0",
+    "mobx-react": "^10.0.0",
     "mobx-react-form": "^6.18.1",
     "mobx-react-form-devtools": "1.13.3",
     "postcss": "^8.5.15",
