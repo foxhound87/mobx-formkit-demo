@@ -17,7 +17,7 @@ jobs:
       # so anonymous https fetch works without an ssh key on the runner).
       GIT_CONFIG_COUNT: 1
       GIT_CONFIG_KEY_0: url.https://github.com/.insteadOf
-      GIT_CONFIG_VALUE_0: git@github.com:
+      GIT_CONFIG_VALUE_0: "git@github.com:"
     steps:
       - name: Checkout
         uses: actions/checkout@v5
