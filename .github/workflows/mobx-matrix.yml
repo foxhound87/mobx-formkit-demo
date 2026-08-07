@@ -13,8 +13,8 @@ jobs:
       matrix:
         mobx: [6, 7]
     env:
-      # Rewrite ssh submodule URLs (git@github.com:...) to https so checkout works
-      # with the built-in GITHUB_TOKEN auth instead of requiring an ssh key.
+      # Rewrite ssh submodule URLs (git@github.com:...) to https (repos are public,
+      # so anonymous https fetch works without an ssh key on the runner).
       GIT_CONFIG_COUNT: 1
       GIT_CONFIG_KEY_0: url.https://github.com/.insteadOf
       GIT_CONFIG_VALUE_0: git@github.com:
