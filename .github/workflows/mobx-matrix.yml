@@ -13,17 +13,18 @@ jobs:
       matrix:
         mobx: [6, 7]
     env:
-      # Rewrite ssh submodule URLs (git@github.com:...) to https for checkout
+      # Rewrite ssh submodule URLs (git@github.com:...) to https so checkout works
+      # with the built-in GITHUB_TOKEN auth instead of requiring an ssh key.
       GIT_CONFIG_COUNT: 1
-      GIT_CONFIG_KEY_0: url.git@github.com:.insteadOf
-      GIT_CONFIG_VALUE_0: https://github.com/
+      GIT_CONFIG_KEY_0: url.https://github.com/.insteadOf
+      GIT_CONFIG_VALUE_0: git@github.com:
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           submodules: recursive
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 20
       - name: Install dependencies
