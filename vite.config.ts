@@ -3,7 +3,7 @@ import vike from 'vike/plugin'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
-const mkfSrc = path.resolve(__dirname, 'modules', 'mobx-react-form', 'src')
+const mkfSrc = path.resolve(__dirname, 'modules', 'mobx-formkit', 'src')
 const mrfDevtoolsSrc = path.resolve(__dirname, 'modules', 'mobx-react-form-devtools', 'src')
 
 export default defineConfig({
@@ -21,6 +21,9 @@ export default defineConfig({
       { find: /^mobx-formkit\/lib$/, replacement: path.resolve(mkfSrc, 'index.ts') },
       { find: /^mobx-formkit\/lib\/(.+)$/, replacement: path.join(mkfSrc, '$1') },
       { find: /^mobx-formkit\/validators\/(.+)$/, replacement: path.join(mkfSrc, 'validators', '$1') },
+      // mobx-react-form — the devtools submodule is unchanged and still imports
+      // the old package name; resolve it against the renamed mobx-formkit source.
+      { find: /^mobx-react-form$/, replacement: path.resolve(mkfSrc, 'index.ts') },
       { find: 'mobx-react-form-devtools', replacement: mrfDevtoolsSrc },
       // lodash is CJS; lodash-es is the ESM twin with the same API. Aliasing
       // keeps named imports from the mobx-formkit source working in the
@@ -51,7 +54,7 @@ export default defineConfig({
     ],
   },
   define: {
-    MKF_SOURCE: JSON.stringify(path.resolve(__dirname, 'modules', 'mobx-react-form', 'src')),
+    MKF_SOURCE: JSON.stringify(path.resolve(__dirname, 'modules', 'mobx-formkit', 'src')),
     'process.env.NODE_ENV': JSON.stringify(process.env.REACT_DEV === '1' ? 'development' : 'production'),
   },
   css: {

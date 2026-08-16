@@ -35,6 +35,8 @@
     "paths": {
       "mobx-formkit": ["modules/mobx-formkit/src", "node_modules/mobx-formkit"],
       "mobx-formkit/*": ["modules/mobx-formkit/src/*", "node_modules/mobx-formkit/*"],
+      "mobx-react-form": ["modules/mobx-formkit/src", "node_modules/mobx-react-form"],
+      "mobx-react-form/*": ["modules/mobx-formkit/src/*", "node_modules/mobx-react-form/*"],
       "mobx-react-form-devtools": ["modules/mobx-react-form-devtools/src", "node_modules/mobx-react-form-devtools"],
       "mobx-react-form-devtools/*": ["modules/mobx-react-form-devtools/src/*", "node_modules/mobx-react-form-devtools/*"],
       "react": ["node_modules/@types/react"],
