@@ -1,11 +1,11 @@
 import Form from './_.extend';
 import fieldsHooks from './_.hooks.fields';
-import zodPlugin from 'mobx-react-form/validators/ZOD';
+import zodPlugin from 'mobx-formkit/validators/ZOD';
 import { z } from 'zod';
 import { zodSchema } from './extension/zodSchema';
 
-import { Field } from 'mobx-react-form';
-// import { Field } from 'mobx-react-form/lib'; // load from build (FALLBACK)
+import { Field } from 'mobx-formkit';
+// import { Field } from 'mobx-formkit/lib'; // load from build (FALLBACK)
 
 // forms — new structure
 import login from './setup/login';

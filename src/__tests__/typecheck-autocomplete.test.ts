@@ -1,5 +1,5 @@
-import type { FieldDefinition, PathsOf } from 'mobx-react-form';
-import Form from 'mobx-react-form';
+import type { FieldDefinition, PathsOf } from 'mobx-formkit';
+import Form from 'mobx-formkit';
 import type { NestedClubFields } from '../forms/types';
 
 // ===== Test 1: FieldDefinition props autocomplete =====

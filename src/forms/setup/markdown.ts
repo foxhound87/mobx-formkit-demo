@@ -1,4 +1,4 @@
-import type { FieldDefinition } from 'mobx-react-form';
+import type { FieldDefinition } from 'mobx-formkit';
 import markdownData from '../data/example.md?raw';
 
 /*

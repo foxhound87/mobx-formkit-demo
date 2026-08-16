@@ -1,6 +1,6 @@
-import type FieldInterface from "mobx-react-form/lib/models/FieldInterface";
-import type FormInterface from "mobx-react-form/lib/models/FormInterface";
-import Form, { Field } from "mobx-react-form";
+import type FieldInterface from "mobx-formkit/lib/models/FieldInterface";
+import type FormInterface from "mobx-formkit/lib/models/FormInterface";
+import Form, { Field } from "mobx-formkit";
 import { autorun, intercept, observe } from "mobx";
 
 export default {

@@ -1,4 +1,4 @@
-import type { FieldDefinition } from 'mobx-react-form';
+import type { FieldDefinition } from 'mobx-formkit';
 
 // Registration form fields
 export const registrationFields: Record<string, FieldDefinition> = {

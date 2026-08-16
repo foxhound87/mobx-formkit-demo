@@ -3,11 +3,11 @@ import vike from 'vike/plugin'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
-const mrfSrc = path.resolve(__dirname, 'modules', 'mobx-react-form', 'src')
+const mkfSrc = path.resolve(__dirname, 'modules', 'mobx-react-form', 'src')
 const mrfDevtoolsSrc = path.resolve(__dirname, 'modules', 'mobx-react-form-devtools', 'src')
 
 export default defineConfig({
-  base: process.env.REACT_DEV === '1' ? '/' : '/mobx-react-form-demo/',
+  base: process.env.REACT_DEV === '1' ? '/' : '/mobx-formkit-demo/',
   plugins: [
     react(),
     vike({
@@ -16,14 +16,14 @@ export default defineConfig({
   ],
   resolve: {
     alias: [
-      // mobx-react-form — develop against the submodule source
-      { find: /^mobx-react-form$/, replacement: path.resolve(mrfSrc, 'index.ts') },
-      { find: /^mobx-react-form\/lib$/, replacement: path.resolve(mrfSrc, 'index.ts') },
-      { find: /^mobx-react-form\/lib\/(.+)$/, replacement: path.join(mrfSrc, '$1') },
-      { find: /^mobx-react-form\/validators\/(.+)$/, replacement: path.join(mrfSrc, 'validators', '$1') },
+      // mobx-formkit — develop against the submodule source
+      { find: /^mobx-formkit$/, replacement: path.resolve(mkfSrc, 'index.ts') },
+      { find: /^mobx-formkit\/lib$/, replacement: path.resolve(mkfSrc, 'index.ts') },
+      { find: /^mobx-formkit\/lib\/(.+)$/, replacement: path.join(mkfSrc, '$1') },
+      { find: /^mobx-formkit\/validators\/(.+)$/, replacement: path.join(mkfSrc, 'validators', '$1') },
       { find: 'mobx-react-form-devtools', replacement: mrfDevtoolsSrc },
       // lodash is CJS; lodash-es is the ESM twin with the same API. Aliasing
-      // keeps named imports from the mobx-react-form source working in the
+      // keeps named imports from the mobx-formkit source working in the
       // SSR module runner (and is what the lib itself does for its ESM build).
       { find: /^lodash$/, replacement: 'lodash-es' },
       { find: /^validatorjs$/, replacement: 'validatorjs/dist/validator.js' },
@@ -51,7 +51,7 @@ export default defineConfig({
     ],
   },
   define: {
-    MRF_SOURCE: JSON.stringify(path.resolve(__dirname, 'modules', 'mobx-react-form', 'src')),
+    MKF_SOURCE: JSON.stringify(path.resolve(__dirname, 'modules', 'mobx-react-form', 'src')),
     'process.env.NODE_ENV': JSON.stringify(process.env.REACT_DEV === '1' ? 'development' : 'production'),
   },
   css: {
@@ -77,7 +77,7 @@ export default defineConfig({
       // as the rest of the app during Vike prerender. Leaving them external
       // caused a second copy of React to be resolved from node_modules,
       // triggering "Minified React error #321" on prerender.
-      'mobx-react-form',
+      'mobx-formkit',
       'mobx-react-form-devtools',
     ],
     external: ['prop-types'],

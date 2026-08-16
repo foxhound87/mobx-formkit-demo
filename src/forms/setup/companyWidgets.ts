@@ -1,5 +1,5 @@
 import { productsOptions } from '../data/options';
-import type { FieldDefinition } from 'mobx-react-form';
+import type { FieldDefinition } from 'mobx-formkit';
 
 /*
   Form: Company Widget

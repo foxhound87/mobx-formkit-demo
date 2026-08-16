@@ -1,4 +1,4 @@
-import type { FieldDefinition } from 'mobx-react-form';
+import type { FieldDefinition } from 'mobx-formkit';
 
 export const colorOptions = [
   { value: 'red', label: 'Red' },

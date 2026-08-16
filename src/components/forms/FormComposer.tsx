@@ -18,7 +18,7 @@ const ComposerInfo = () => (
           Perfect for multi-step checkout flows, wizards, or complex dashboards.
         </p>
         <pre className="mt-2 text-[11px] bg-brand-100/70 rounded p-2 overflow-x-auto text-brand-800">
-          <code>{`import { composer } from 'mobx-react-form';\n\nconst checkout = composer({\n  billing,\n  shipping,\n});\n\ncheckout.validate()\n  .then(({ valid, errors, values }) => {\n    if (valid) submitAll(values);\n  });`}</code>
+          <code>{`import { composer } from 'mobx-formkit';\n\nconst checkout = composer({\n  billing,\n  shipping,\n});\n\ncheckout.validate()\n  .then(({ valid, errors, values }) => {\n    if (valid) submitAll(values);\n  });`}</code>
         </pre>
       </div>
     </div>

@@ -5,7 +5,7 @@
   the props to spread onto an input element.
 
   - $try: picks the first defined value from props[key] ?? field[key]
-  - field: the mobx-react-form Field instance
+  - field: the mobx-formkit Field instance
   - props: optional overrides passed to field.bind(props)
 
   To assign a binding to a field, set bindings in the form config:

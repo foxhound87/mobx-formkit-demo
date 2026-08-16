@@ -32,7 +32,7 @@ export default observer(({ onNavigate }) => (
           <div className="w-1 flex-shrink-0 bg-brand-500 rounded-full" />
           <div className="max-w-3xl min-w-0">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-surface-900 leading-[1.08]">
-              MobX React Form
+              MobX Formkit
             </h1>
             <p className="text-lg sm:text-xl text-surface-500 mt-5 leading-relaxed max-w-2xl">
               Declarative, validated forms for React and MobX. Define fields,
@@ -48,7 +48,7 @@ export default observer(({ onNavigate }) => (
                 <ExternalLink size={14} />
               </button>
               <a
-                href="https://github.com/foxhound87/mobx-react-form"
+                href="https://github.com/foxhound87/mobx-formkit"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-surface-200 text-surface-600 px-5 py-2.5 text-sm font-medium hover:bg-surface-50 hover:text-surface-900 transition-colors"
@@ -57,7 +57,7 @@ export default observer(({ onNavigate }) => (
                 GitHub
               </a>
               <a
-                href="https://foxhound87.github.io/mobx-react-form/"
+                href="https://foxhound87.github.io/mobx-formkit/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-surface-200 text-surface-600 px-5 py-2.5 text-sm font-medium hover:bg-surface-50 hover:text-surface-900 transition-colors"
@@ -84,7 +84,7 @@ export default observer(({ onNavigate }) => (
                 Skills
               </a>
               <a
-                href="https://www.npmjs.com/package/mobx-react-form"
+                href="https://www.npmjs.com/package/mobx-formkit"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-surface-200 text-surface-600 px-5 py-2.5 text-sm font-medium hover:bg-surface-50 hover:text-surface-900 transition-colors"
@@ -92,7 +92,7 @@ export default observer(({ onNavigate }) => (
                 <Package size={16} />
                 NPM
                 <img
-                  src="https://img.shields.io/npm/v/mobx-react-form?label=npm&logo=npm&style=flat-square&color=CB3837"
+                  src="https://img.shields.io/npm/v/mobx-formkit?label=npm&logo=npm&style=flat-square&color=CB3837"
                   alt="npm version"
                   className="h-4"
                 />
@@ -210,14 +210,14 @@ export default observer(({ onNavigate }) => (
               <Terminal size={20} className="text-brand-500" />
             </div>
             <h3 className="text-lg font-semibold text-surface-900 mb-3">
-              mobx-react-form
+              mobx-formkit
             </h3>
             <p className="text-surface-500 text-sm mb-4 leading-relaxed">
               Install the library to define your forms, fields, and validation
             </p>
             <pre className="bg-surface-50 rounded-lg border border-surface-200 p-4 overflow-x-auto text-sm">
               <code className="text-surface-700">
-                npm i --save mobx-react-form
+                npm i --save mobx-formkit
               </code>
             </pre>
           </div>

@@ -40,7 +40,7 @@ export interface NestedClubFields {
 // ---------------------------------------------------------------------------
 // Usage example — PathsOf for nested field path autocomplete
 // ---------------------------------------------------------------------------
-// import { PathsOf } from 'mobx-react-form';
+// import { PathsOf } from 'mobx-formkit';
 // import { NestedClubFields, NestedFieldsForm } from './_.forms';
 //
 // function getFieldValue(form: NestedFieldsForm, path: PathsOf<NestedClubFields>) {

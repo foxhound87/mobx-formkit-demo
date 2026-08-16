@@ -117,7 +117,7 @@ const Fallback = () => (
   </div>
 );
 
-// The site is deployed at a subpath (e.g. /mobx-react-form-demo/) on GitHub
+// The site is deployed at a subpath (e.g. /mobx-formkit-demo/) on GitHub
 // Pages. The custom router below is base-path aware so the URL it stores in
 // state and matches against (e.g. '/', '/form/login') is relative to the
 // app root, not the origin. `navigate()` re-prepends the base when pushing
@@ -223,12 +223,12 @@ const AppShell = observer(() => {
           <footer className="text-center py-6 text-xs text-surface-400 border-t border-surface-200 mt-12">
             Powered by{' '}
             <a
-              href="https://github.com/foxhound87/mobx-react-form"
+              href="https://github.com/foxhound87/mobx-formkit"
               target="_blank"
               rel="noopener noreferrer"
               className="text-brand-500 hover:text-brand-600 underline underline-offset-2"
             >
-              mobx-react-form
+              mobx-formkit
             </a>
           </footer>
         </main>

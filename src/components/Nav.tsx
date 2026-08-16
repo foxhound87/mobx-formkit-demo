@@ -31,7 +31,7 @@ import {
 import GithubStars from './GithubStars';
 
 // Base path awareness for GitHub Pages subpath deployment
-// (vite.config.ts sets `base: '/mobx-react-form-demo/'` for production builds).
+// (vite.config.ts sets `base: '/mobx-formkit-demo/'` for production builds).
 const BASE_PATH = ((import.meta.env.BASE_URL as string | undefined) || '/').replace(/\/+$/, '') || '';
 const stripBase = (path: string): string => {
   if (BASE_PATH && path.startsWith(BASE_PATH)) {
@@ -184,20 +184,20 @@ export default observer(({ menu, select, selected }) => {
                 <FileText size={14} className="text-white" />
               </div>
               <div className="text-left">
-                <h1 className="text-sm font-semibold text-surface-900 leading-tight">MobX React Form</h1>
+                <h1 className="text-sm font-semibold text-surface-900 leading-tight">MobX Formkit</h1>
                 <p className="text-[10px] text-surface-400 leading-tight">Demo</p>
               </div>
-              {process.env.NODE_ENV === 'development' && typeof MRF_SOURCE !== 'undefined' && (
+              {process.env.NODE_ENV === 'development' && typeof MKF_SOURCE !== 'undefined' && (
                 <div className="ml-1 self-center">
                   <span
                     className={`inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-mono font-medium leading-tight ${
-                      MRF_SOURCE.includes('modules')
+                      MKF_SOURCE.includes('modules')
                         ? 'bg-amber-100 text-amber-700'
                         : 'bg-blue-100 text-blue-700'
                     }`}
-                    title={MRF_SOURCE}
+                    title={MKF_SOURCE}
                   >
-                    {MRF_SOURCE.includes('modules') ? 'modules' : 'node_modules'}
+                    {MKF_SOURCE.includes('modules') ? 'modules' : 'node_modules'}
                   </span>
                 </div>
               )}
@@ -215,7 +215,7 @@ export default observer(({ menu, select, selected }) => {
                 <span className="hidden lg:inline">Skills</span>
               </a>
               <a
-                href="https://www.npmjs.com/package/mobx-react-form"
+                href="https://www.npmjs.com/package/mobx-formkit"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nav-link text-xs"
@@ -224,13 +224,13 @@ export default observer(({ menu, select, selected }) => {
                 <Package size={14} />
                 <span className="hidden lg:inline">NPM</span>
                 <img
-                  src="https://img.shields.io/npm/v/mobx-react-form?label=npm&logo=npm&style=flat-square&color=CB3837"
+                  src="https://img.shields.io/npm/v/mobx-formkit?label=npm&logo=npm&style=flat-square&color=CB3837"
                   alt="npm version"
                   className="hidden lg:inline-block h-4 ml-1"
                 />
               </a>
               <a
-                href="https://foxhound87.github.io/mobx-react-form"
+                href="https://foxhound87.github.io/mobx-formkit"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nav-link text-xs"
@@ -240,7 +240,7 @@ export default observer(({ menu, select, selected }) => {
                 <span className="hidden lg:inline">Docs</span>
               </a>
               <a
-                href="https://github.com/foxhound87/mobx-react-form"
+                href="https://github.com/foxhound87/mobx-formkit"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nav-link text-xs"
@@ -343,7 +343,7 @@ export default observer(({ menu, select, selected }) => {
         <div className="border-t border-surface-200 px-3 py-3 flex flex-col gap-1">
           <div className="flex items-center gap-2">
             <a
-              href="https://foxhound87.github.io/mobx-react-form"
+              href="https://foxhound87.github.io/mobx-formkit"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-all duration-150"
@@ -351,14 +351,14 @@ export default observer(({ menu, select, selected }) => {
               <BookOpen size={16} /> Docs
             </a>
             <a
-              href="https://www.npmjs.com/package/mobx-react-form"
+              href="https://www.npmjs.com/package/mobx-formkit"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-all duration-150"
             >
               <Package size={16} /> NPM
               <img
-                src="https://img.shields.io/npm/v/mobx-react-form?label=npm&logo=npm&style=flat-square&color=CB3837"
+                src="https://img.shields.io/npm/v/mobx-formkit?label=npm&logo=npm&style=flat-square&color=CB3837"
                 alt="npm version"
                 className="h-4"
               />
@@ -374,7 +374,7 @@ export default observer(({ menu, select, selected }) => {
               <Zap size={16} /> Skills
             </a>
             <a
-              href="https://github.com/foxhound87/mobx-react-form"
+              href="https://github.com/foxhound87/mobx-formkit"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-all duration-150"

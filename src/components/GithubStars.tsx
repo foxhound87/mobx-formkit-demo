@@ -13,7 +13,7 @@ export default () => {
   });
 
   React.useEffect(() => {
-    fetch('https://api.github.com/repos/foxhound87/mobx-react-form')
+    fetch('https://api.github.com/repos/foxhound87/mobx-formkit')
       .then((r) => r.json())
       .then((d) => {
         if (d.stargazers_count) {

@@ -2,8 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 // Assets in assets.json are relative (e.g. "assets/entries/entry.js")
-// but the site is deployed at a subpath, so prefix with /mobx-react-form-demo/
-const BASE_PATH = '/mobx-react-form-demo';
+// but the site is deployed at a subpath, so prefix with /mobx-formkit-demo/
+const BASE_PATH = '/mobx-formkit-demo';
 
 const assets = JSON.parse(fs.readFileSync('build/assets.json', 'utf-8'));
 
@@ -33,7 +33,7 @@ const html = `<!doctype html>
   <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>MobX React Form Demo</title>
+    <title>MobX Formkit Demo</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

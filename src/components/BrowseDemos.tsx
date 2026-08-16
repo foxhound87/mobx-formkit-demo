@@ -306,12 +306,12 @@ export default observer(({ onNavigate }) => (
       <p className="text-xs text-surface-400">
         Built with{' '}
         <a
-          href="https://github.com/foxhound87/mobx-react-form"
+          href="https://github.com/foxhound87/mobx-formkit"
           target="_blank"
           rel="noopener noreferrer"
           className="text-brand-500 hover:text-brand-600 underline underline-offset-2"
         >
-          mobx-react-form
+          mobx-formkit
         </a>
         {' '}— {demoGroups.reduce((sum, g) => sum + g.items.length, 0)} demos across {demoGroups.length} categories
       </p>

@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE_URL = 'https://foxhound87.github.io/mobx-react-form-demo';
+const SITE_URL = 'https://foxhound87.github.io/mobx-formkit-demo';
 
 const STATIC_ROUTES = ['/', '/browse-demos/'];
 

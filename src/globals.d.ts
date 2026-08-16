@@ -1,2 +1,2 @@
 declare module "*.md";
-declare const MRF_SOURCE: string;
+declare const MKF_SOURCE: string;

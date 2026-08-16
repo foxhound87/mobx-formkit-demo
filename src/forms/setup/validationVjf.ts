@@ -1,5 +1,5 @@
 import { isEmail, shouldBeEqualTo } from '../extension/vjf';
-import type { FieldDefinition } from 'mobx-react-form';
+import type { FieldDefinition } from 'mobx-formkit';
 
 const fields: Record<string, FieldDefinition> = {
   username: {

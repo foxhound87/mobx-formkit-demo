@@ -1,17 +1,17 @@
-### [Repo](https://github.com/foxhound87/mobx-react-form) &bull; [Documentation](https://foxhound87.github.io/mobx-react-form) &bull; [Live Demo](https://foxhound87.github.io/mobx-react-form-demo) &bull; [Demo Code](https://github.com/foxhound87/mobx-react-form-demo) &bull; [NPM](https://www.npmjs.com/package/mobx-react-form) &bull; [Skills](https://github.com/foxhound87/skills) &bull; [Tutorial](https://medium.com/@foxhound87/automagically-manage-react-forms-state-with-mobx-and-automatic-validation-2b00a32b9769) &bull; [Join Discord Channel](https://discord.gg/CVV8w4zat4)
+### [Repo](https://github.com/foxhound87/mobx-formkit) &bull; [Documentation](https://foxhound87.github.io/mobx-formkit) &bull; [Live Demo](https://foxhound87.github.io/mobx-formkit-demo) &bull; [Demo Code](https://github.com/foxhound87/mobx-formkit-demo) &bull; [NPM](https://www.npmjs.com/package/mobx-formkit) &bull; [Skills](https://github.com/foxhound87/skills) &bull; [Tutorial](https://medium.com/@foxhound87/automagically-manage-react-forms-state-with-mobx-and-automatic-validation-2b00a32b9769) &bull; [Join Discord Channel](https://discord.gg/CVV8w4zat4)
 
-# MobX React Form — Demo
+# MobX Formkit — Demo
 
-### Interactive demo app for [mobx-react-form](https://github.com/foxhound87/mobx-react-form)
+### Interactive demo app for [mobx-formkit](https://github.com/foxhound87/mobx-formkit)
 
-[![NPM](https://nodei.co/npm/mobx-react-form.png?downloads=true&downloadRank=true&stars=true)](https://www.npmjs.com/package/mobx-react-form)
-[![NPM Version](https://img.shields.io/npm/v/mobx-react-form?label=npm&logo=npm&style=for-the-badge)](https://www.npmjs.com/package/mobx-react-form)
+[![NPM](https://nodei.co/npm/mobx-formkit.png?downloads=true&downloadRank=true&stars=true)](https://www.npmjs.com/package/mobx-formkit)
+[![NPM Version](https://img.shields.io/npm/v/mobx-formkit?label=npm&logo=npm&style=for-the-badge)](https://www.npmjs.com/package/mobx-formkit)
 
 ---
 
 ## Live Demo
 
-**[https://foxhound87.github.io/mobx-react-form-demo](https://foxhound87.github.io/mobx-react-form-demo)**
+**[https://foxhound87.github.io/mobx-formkit-demo](https://foxhound87.github.io/mobx-formkit-demo)**
 
 Browse interactive examples covering flat & nested fields, validation plugins (DVR, VJF, ZOD), async validation, Material UI, Ant Design, React Aria, Headless UI, React Select, React Widgets, sortable lists, file upload, wizards, computed fields, and more.
 
@@ -43,7 +43,7 @@ Browse interactive examples covering flat & nested fields, validation plugins (D
 ### Setup
 
 ```bash
-# Add submodules (mobx-react-form, devtools, docs)
+# Add submodules (mobx-formkit, devtools, docs)
 npm run submodules:add
 
 # Fetch submodules
@@ -59,24 +59,24 @@ npm install --legacy-peer-deps
 npm run dev
 ```
 
-> **Note:** Submodules are optional if you're only running the demo. Set `REACT_DEV=1` or use `MRF_SOURCE=node_modules` to use the published npm packages directly.
+> **Note:** Submodules are optional if you're only running the demo. Set `REACT_DEV=1` or use `MKF_SOURCE=node_modules` to use the published npm packages directly.
 
-> **MobX version:** the demo runs on **MobX 7** (`mobx@^7`, `mobx-react@^10`) by default. Both `mobx-react-form` and the demo support **MobX 6 & 7**. To verify the MobX 6 path run `npm run verify:mobx6` (or `npm run verify:mobx7` to re-check the default).
+> **MobX version:** the demo runs on **MobX 7** (`mobx@^7`, `mobx-react@^10`) by default. Both `mobx-formkit` and the demo support **MobX 6 & 7**. To verify the MobX 6 path run `npm run verify:mobx6` (or `npm run verify:mobx7` to re-check the default).
 
 ---
 
 ## AI Agent Skills
 
-> **🤖 [AI Agent Skills](https://github.com/foxhound87/skills)** — Reusable instructions for AI coding assistants (Cursor, Windsurf, Claude Code, Codebuff, Copilot, etc.) to generate correct mobx-react-form code.
+> **🤖 [AI Agent Skills](https://github.com/foxhound87/skills)** — Reusable instructions for AI coding assistants (Cursor, Windsurf, Claude Code, Codebuff, Copilot, etc.) to generate correct mobx-formkit code.
 
 ```bash
 # Install all skills
 npx skills add https://github.com/foxhound87/skills --all
 
 # Or install individual skills
-npx skills add https://github.com/foxhound87/skills --skill mobx-react-form-api
-npx skills add https://github.com/foxhound87/skills --skill mobx-react-form-validation
-npx skills add https://github.com/foxhound87/skills --skill mobx-react-form-bindings
+npx skills add https://github.com/foxhound87/skills --skill mobx-formkit-api
+npx skills add https://github.com/foxhound87/skills --skill mobx-formkit-validation
+npx skills add https://github.com/foxhound87/skills --skill mobx-formkit-bindings
 ```
 
 ---
@@ -84,7 +84,7 @@ npx skills add https://github.com/foxhound87/skills --skill mobx-react-form-bind
 ## Project Structure
 
 ```
-mobx-react-form-demo/
+mobx-formkit-demo/
 ├── pages/             # Vike page routes
 ├── src/
 │   ├── components/    # React components (Nav, Welcome, forms, etc.)

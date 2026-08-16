@@ -66,12 +66,12 @@ export default function onRenderHtml(pageContext) {
               <footer className="text-center py-6 text-xs text-surface-400 border-t border-surface-200 mt-12">
                 Powered by{' '}
                 <a
-                  href="https://github.com/foxhound87/mobx-react-form"
+                  href="https://github.com/foxhound87/mobx-formkit"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-brand-500 hover:text-brand-600 underline underline-offset-2"
                 >
-                  mobx-react-form
+                  mobx-formkit
                 </a>
               </footer>
             </main>
@@ -119,10 +119,10 @@ export default function onRenderHtml(pageContext) {
       ? {
           mainEntity: {
             '@type': 'SoftwareApplication',
-            name: 'mobx-react-form',
+            name: 'mobx-formkit',
             applicationCategory: 'DeveloperApplication',
             operatingSystem: 'Any',
-            url: 'https://github.com/foxhound87/mobx-react-form',
+            url: 'https://github.com/foxhound87/mobx-formkit',
           },
         }
       : {

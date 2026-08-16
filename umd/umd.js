@@ -1,9 +1,9 @@
 /* eslint no-console: 0 */
 /* eslint no-undef: 0 */
 
-// console.log('MobxReactForm', MobxReactForm);
+// console.log('MobxFormkit', MobxFormkit);
 
-const { Form } = MobxReactForm;
+const { Form } = MobxFormkit;
 
 const form = new Form({
   fields: {

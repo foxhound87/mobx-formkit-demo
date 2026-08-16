@@ -14,11 +14,11 @@ const rawFiles = {
 }
 
 // Official documentation URL for each form demo.
-// Sourced from the VitePress sidebar config of the mobx-react-form docs site.
+// Sourced from the VitePress sidebar config of the mobx-formkit docs site.
 // Docs use VitePress with cleanUrls enabled — no /docs/ prefix, no .html extensions.
-//   https://foxhound87.github.io/mobx-react-form/  (root)
+//   https://foxhound87.github.io/mobx-formkit/  (root)
 // Forms without a dedicated page are omitted.
-const DOCS_BASE = 'https://foxhound87.github.io/mobx-react-form';
+const DOCS_BASE = 'https://foxhound87.github.io/mobx-formkit';
 const DOCS_URLS: Record<string, string> = {
   // Basics
   login: `${DOCS_BASE}/quick-start`,
