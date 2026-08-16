@@ -1,6 +1,3 @@
-[submodule "modules/mobx-react-form-devtools"]
-	path = modules/mobx-react-form-devtools
-	url = git@github.com:foxhound87/mobx-react-form-devtools.git
 [submodule "modules/mobx-formkit"]
 	path = modules/mobx-formkit
 	url = git@github.com:foxhound87/mobx-formkit.git
@@ -8,3 +5,7 @@
 	path = modules/mobx-formkit-docs
 	url = git@github.com:foxhound87/mobx-formkit.git
 	branch = docs
+[submodule "modules/mobx-formkit-devtools"]
+	path = modules/mobx-formkit-devtools
+	url = git@github.com:foxhound87/mobx-formkit-devtools.git
+	branch = agent

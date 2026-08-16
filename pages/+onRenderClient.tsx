@@ -11,16 +11,17 @@ import Nav from '../src/components/Nav';
 import Welcome from '../src/components/Welcome';
 import BrowseDemos from '../src/components/BrowseDemos';
 import FormCodeViewer from '../src/components/FormCodeViewer';
+import 'mobx-formkit/devtools';
 import forms from '../src/forms/_.forms';
 
 import { SSRProvider } from 'react-aria-components';
 
-import MobxReactFormDevTools from 'mobx-react-form-devtools';
-import devtoolsStore from 'mobx-react-form-devtools/store';
+import DevTools from 'mobx-formkit-devtools/react';
+import devtoolsStore from 'mobx-formkit-devtools/react/store';
 
 configure({ enforceActions: 'always' });
 
-MobxReactFormDevTools.register(forms);
+DevTools.register(forms);
 
 const FormLogin = lazy(() => import('../src/components/forms/FormLogin'));
 const FormRegisterSimple = lazy(() => import('../src/components/forms/FormRegisterSimple'));
@@ -91,8 +92,8 @@ function DevToolsAuto({ section }) {
 
   React.useEffect(() => {
     if (section && formKeys.includes(section)) {
-      MobxReactFormDevTools.select(section);
-      MobxReactFormDevTools.open(true);
+      DevTools.select(section);
+      DevTools.open(true);
     } else {
       action(() => {
         devtoolsStore.selected.key = null;
@@ -100,10 +101,10 @@ function DevToolsAuto({ section }) {
       })();
       try {
         if (localStorage.getItem('mrf-open') === null) {
-          MobxReactFormDevTools.open(true);
+          DevTools.open(true);
         }
       } catch {
-        MobxReactFormDevTools.open(true);
+        DevTools.open(true);
       }
     }
   }, [section]);
@@ -213,7 +214,7 @@ const AppShell = observer(() => {
   return (
     <SSRProvider>
       <div id="app-shell">
-        {typeof window !== "undefined" && <MobxReactFormDevTools.UI />}
+        {typeof window !== "undefined" && <DevTools.UI />}
         <DevToolsAuto section={section} />
         <Nav menu={null} select={null} selected={selected} />
         <main className="pt-14 md:pl-56" style={{ marginRight: dockOffset }}>

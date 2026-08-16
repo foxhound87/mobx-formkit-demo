@@ -227,14 +227,14 @@ export default observer(({ onNavigate }) => (
               <Terminal size={20} className="text-brand-500" />
             </div>
             <h3 className="text-lg font-semibold text-surface-900 mb-3">
-              mobx-react-form-devtools
+              mobx-formkit-devtools
             </h3>
             <p className="text-surface-500 text-sm mb-4 leading-relaxed">
               Inspect form state, fields, and validation in real time.
             </p>
             <pre className="bg-surface-50 rounded-lg border border-surface-200 p-4 overflow-x-auto text-sm">
               <code className="text-surface-700">
-                npm i --save mobx-react-form-devtools
+                npm i --save mobx-formkit-devtools
               </code>
             </pre>
           </div>
