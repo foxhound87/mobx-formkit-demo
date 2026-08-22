@@ -11,6 +11,11 @@ import Nav from '../src/components/Nav';
 import Welcome from '../src/components/Welcome';
 import BrowseDemos from '../src/components/BrowseDemos';
 import FormCodeViewer from '../src/components/FormCodeViewer';
+// Side-effect import: installs the global devtools hook
+// (__MOBX_FORMKIT_DEVTOOLS_HOOK__) and auto-registers every form created
+// from here on (form:new), so the MV3 browser extension can discover and
+// control them. Must run BEFORE `forms` (eager form construction) and
+// alongside the dock registration below.
 import 'mobx-formkit/devtools';
 import forms from '../src/forms/_.forms';
 

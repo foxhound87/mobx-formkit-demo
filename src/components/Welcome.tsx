@@ -11,6 +11,8 @@ import {
   MessageCircle,
   Brain,
   Package,
+  Boxes,
+  Check,
 } from "lucide-react";
 import GithubStars from "./GithubStars";
 
@@ -22,6 +24,27 @@ const frameworks = [
   "React Aria",
   "Headless UI",
   "Vanilla HTML",
+];
+
+const validators = [
+  "DVR",
+  "VJF",
+  "AJV",
+  "YUP",
+  "JOI",
+  "ZOD",
+  "VALIBOT",
+  "VINEJS",
+];
+
+const renderEngines = [
+  "React",
+  "Vue 3",
+  "Lit",
+  "Angular",
+  "Solid",
+  "Octane",
+  "Vanilla HTML/JS",
 ];
 
 export default observer(({ onNavigate }) => (
@@ -36,8 +59,8 @@ export default observer(({ onNavigate }) => (
             </h1>
             <p className="text-lg sm:text-xl text-surface-500 mt-5 leading-relaxed max-w-2xl">
               Declarative, validated forms for React and MobX. Define fields,
-              rules, and UI once — works across Material UI, Ant Design, React
-              Widgets, React Select, React Aria, and plain HTML.
+              rules, and UI once — a UI-agnostic core with 8 validation
+              engines, rendering in any framework.
             </p>
             <div className="flex flex-wrap gap-3 mt-10">
               <button
@@ -99,18 +122,33 @@ export default observer(({ onNavigate }) => (
               </a>
               <GithubStars />
             </div>
-            <div className="flex flex-wrap items-center gap-2 mt-10 pt-8 border-t border-surface-100">
-              <span className="text-xs font-medium text-surface-400 uppercase tracking-wider mr-1">
-                Integrates with
-              </span>
-              {frameworks.map((name) => (
-                <span
-                  key={name}
-                  className="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-100 text-xs font-medium text-surface-600"
-                >
-                  {name}
+            <div className="mt-10 pt-8 border-t border-surface-100 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-medium text-surface-400 uppercase tracking-wider mr-1">
+                  Integrates with
                 </span>
-              ))}
+                {frameworks.map((name) => (
+                  <span
+                    key={name}
+                    className="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-100 text-xs font-medium text-surface-600"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-medium text-surface-400 uppercase tracking-wider mr-1">
+                  Validates with
+                </span>
+                {validators.map((name) => (
+                  <span
+                    key={name}
+                    className="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-100 text-xs font-medium text-surface-600"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -141,8 +179,9 @@ export default observer(({ onNavigate }) => (
             </h3>
             <p className="text-surface-500 mt-2 leading-relaxed">
               Define validation rules inline with your field definitions using
-              validatorjs or custom functions. Sync and async, with per-field
-              error messages that update reactively.
+              validatorjs, custom functions, or any of 8 validation engines:
+              DVR, VJF, AJV, YUP, JOI, ZOD, VALIBOT, VINEJS. Sync and async,
+              with per-field error messages that update reactively.
             </p>
           </div>
 
@@ -185,6 +224,50 @@ export default observer(({ onNavigate }) => (
               add/remove, sortable lists, and conditional logic. Handles complex
               data hierarchies with MobX-powered reactivity.
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className="pb-20 sm:pb-28">
+      <div className="max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex gap-6 sm:gap-10 mb-10">
+          <div className="w-1 flex-shrink-0 bg-brand-500/30 rounded-full" />
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-surface-900">
+              One Form Definition · Every Render Engine
+            </h2>
+            <p className="text-surface-500 mt-1.5">
+              A single Form instance, rendered anywhere.
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl border border-surface-200 p-6 sm:p-8">
+          <div className="flex gap-4 sm:gap-5">
+            <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0">
+              <Boxes size={20} className="text-brand-500" />
+            </div>
+            <p className="text-surface-500 leading-relaxed">
+              The core is UI-agnostic: it depends only on MobX and knows
+              nothing about React, Vue, or any DOM. The same Form instance
+              renders in any engine with a MobX binding.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 mt-6 pt-6 border-t border-surface-100">
+            {renderEngines.map((name) => (
+              <span
+                key={name}
+                className={
+                  name === "React"
+                    ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-500 text-white text-xs font-medium"
+                    : "inline-flex items-center px-2.5 py-1 rounded-md bg-surface-100 text-xs font-medium text-surface-600"
+                }
+              >
+                {name === "React" && <Check size={12} />}
+                {name}
+              </span>
+            ))}
           </div>
         </div>
       </div>

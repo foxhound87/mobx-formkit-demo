@@ -1,13 +1,8 @@
 import React from 'react';
 import { observer } from 'mobx-react';
-import Dropzone from 'react-dropzone';
+import { useDropzone } from 'react-dropzone';
 import { action } from 'mobx';
 import { Upload, Database, X } from 'lucide-react';
-
-const openDropZone = (dropzone) => (e) => {
-  e.preventDefault();
-  if (dropzone) dropzone.open();
-};
 
 const getFiles = field => (e) => {
   e.preventDefault();
@@ -22,49 +17,43 @@ const destroyPreview = (file, field) => (e) => {
 };
 
 export default observer(({ field }) => {
-  let dropzoneRef = null;
+  const { getRootProps, getInputProps, isDragActive, open } = useDropzone({ onDrop: field.onDrop });
 
   return (
     <div className="mb-4">
-      <Dropzone
-        // @ts-ignore
-        children={({ isDragActive }: { isDragActive: boolean }) => (
-          <div className="flex flex-col items-center gap-2">
-            <Upload
-              size={40}
-              className={isDragActive ? 'text-brand-500' : 'text-surface-400'}
-            />
-            <p className={`text-sm ${isDragActive ? 'text-brand-600' : 'text-surface-500'}`}>
-              {isDragActive
-                ? 'Drop files here...'
-                : 'Drag & drop files here, or click to select'}
-            </p>
-          </div>
-        )}
-        onDrop={field.onDrop}
-        ref={(node) => {
-          dropzoneRef = node;
-          field.state.extra({ dropzone: node });
-        }}
-        activeStyle={{
-          borderColor: '#fca5a5',
-          backgroundColor: '#fef2f2',
-        }}
+      <div
+        {...getRootProps()}
         style={{
-          border: '2px dashed #d6d3d1',
+          border: `2px dashed ${isDragActive ? '#fca5a5' : '#d6d3d1'}`,
           borderRadius: '0.75rem',
           padding: '2rem',
           textAlign: 'center',
           cursor: 'pointer',
           transition: 'all 0.15s ease-in-out',
-          backgroundColor: '#fafaf9',
+          backgroundColor: isDragActive ? '#fef2f2' : '#fafaf9',
         }}
-      />
+      >
+        <input {...getInputProps()} />
+        <div className="flex flex-col items-center gap-2">
+          <Upload
+            size={40}
+            className={isDragActive ? 'text-brand-500' : 'text-surface-400'}
+          />
+          <p className={`text-sm ${isDragActive ? 'text-brand-600' : 'text-surface-500'}`}>
+            {isDragActive
+              ? 'Drop files here...'
+              : 'Drag & drop files here, or click to select'}
+          </p>
+        </div>
+      </div>
 
       <div className="flex items-center gap-3 mt-3">
         <button
           type="button"
-          onClick={openDropZone(dropzoneRef)}
+          onClick={(e) => {
+            e.preventDefault();
+            open();
+          }}
           className="btn-ghost"
         >
           <Database size={16} />

@@ -34,6 +34,7 @@
     "baseUrl": "./",                                  /* Specify the base directory to resolve non-relative module names. */
     "paths": {
       "mobx-formkit": ["modules/mobx-formkit/src", "node_modules/mobx-formkit"],
+      "mobx-formkit/devtools": ["modules/mobx-formkit/src/devtools.ts"],
       "mobx-formkit/*": ["modules/mobx-formkit/src/*", "node_modules/mobx-formkit/*"],
       "mobx-react-form": ["modules/mobx-formkit/src", "node_modules/mobx-react-form"],
       "mobx-react-form/*": ["modules/mobx-formkit/src/*", "node_modules/mobx-react-form/*"],

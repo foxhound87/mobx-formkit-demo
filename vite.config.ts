@@ -21,6 +21,8 @@ export default defineConfig({
       { find: /^mobx-formkit\/lib$/, replacement: path.resolve(mkfSrc, 'index.ts') },
       { find: /^mobx-formkit\/lib\/(.+)$/, replacement: path.join(mkfSrc, '$1') },
       { find: /^mobx-formkit\/validators\/(.+)$/, replacement: path.join(mkfSrc, 'validators', '$1') },
+      // `mobx-formkit/devtools` side-effect entry (global devtools hook +
+      // form:new auto-registration), developed against the submodule source.
       { find: /^mobx-formkit\/devtools$/, replacement: path.resolve(mkfSrc, 'devtools.ts') },
       // mobx-react-form — the devtools submodule still resolves the form
       // package at runtime via require(); resolve the legacy name against
