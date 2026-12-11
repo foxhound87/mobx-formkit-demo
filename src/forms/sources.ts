@@ -30,6 +30,7 @@ const DOCS_URLS: Record<string, string> = {
   validationAsync: `${DOCS_BASE}/validation/plugins/VJF/async`,
   // Fields
   nestedFields: `${DOCS_BASE}/fields/#nested-unified-mode`,
+  softDelete: `${DOCS_BASE}/actions/add-del#soft-delete`,
   // Advanced
   interceptors: `${DOCS_BASE}/advanced/interceptors`,
   observers: `${DOCS_BASE}/advanced/observers`,
@@ -59,6 +60,7 @@ const inputComponents = {
   validationAsync: ['SimpleInput', 'SimpleTextarea'],
   // Dynamic Data
   arrays: ['SimpleInput'],
+  softDelete: ['SimpleInput'],
   nestedFields: ['SimpleInput', 'NestedHobbyInput'],
   bubbleErrors: ['SimpleInput', 'NestedHobbyInput'],
   dynamicFieldsSelect: [],
@@ -131,6 +133,7 @@ export const loadComponentSource = (key) => {
     validationAsync: () => component('FormValidationAsync'),
     // Dynamic Data
     arrays: () => component('FormArrays'),
+    softDelete: () => component('FormSoftDelete'),
     nestedFields: () => component('FormWithNestedFields'),
     bubbleErrors: () => component('FormBubbleErrors'),
     dynamicFieldsSelect: () => component('FormDynamicFieldsSelect'),
@@ -174,6 +177,7 @@ export const loadConfigSource = (key) => {
     validationAsync: () => config('validationAsync'),
     // Dynamic Data
     arrays: () => config('arrays'),
+    softDelete: () => config('softDelete'),
     nestedFields: () => config('nestedFields'),
     bubbleErrors: () => config('nestedFields'),
     dynamicFieldsSelect: () => config('dynamicFieldsSelect'),

@@ -15,6 +15,7 @@ import validationVjf from './setup/validationVjf';
 import validationAsync from './setup/validationAsync';
 import validationZod from './setup/validationZod';
 import arrays from './setup/arrays';
+import softDelete from './setup/softDelete';
 import sortableList from './setup/sortableList';
 import nestedFields from './setup/nestedFields';
 import dynamicFieldsSelect from './setup/dynamicFieldsSelect';
@@ -85,6 +86,17 @@ class ValidationZodForm extends Form {
 }
 
 class ArraysForm extends Form {}
+class SoftDeleteForm extends Form {
+  options() {
+    return {
+      ...super.options(),
+      // saved rows are flagged, new rows are removed
+      softDelete: (row) => !!row.$('id').value,
+      // the flagged rows are sent to the API with a destroy flag
+      outputDeletedFields: (row) => ({ id: row.$('id').value, _destroy: true }),
+    };
+  }
+}
 class InterceptorsForm extends Form {}
 class ObserversForm extends Form {}
 class ComposerForm extends Form {}
@@ -157,6 +169,7 @@ export default {
   validationAsync: new ValidationAsyncForm({ ...validationAsync }, { name: 'Async Validation' }),
   validationZod: new ValidationZodForm({ ...validationZod }, { name: 'ZOD Validation' }),
   arrays: new ArraysForm({ ...arrays }, { name: 'Array Fields' }),
+  softDelete: new SoftDeleteForm({ ...softDelete }, { name: 'Soft Delete' }),
   nestedFields: new NestedFieldsForm({ ...nestedFields }, { name: 'Nested Fields' }),
   dynamicFieldsSelect: new FormDynamicFieldsSelect({ ...dynamicFieldsSelect }, { name: 'Dynamic Fields' }),
   interceptors: new InterceptorsForm({ ...interceptors }, { name: 'Interceptors' }),
