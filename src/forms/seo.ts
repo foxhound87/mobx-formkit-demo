@@ -47,7 +47,7 @@ export const HOME_SEO: SeoMeta = {
 
 export const BROWSE_DEMOS_SEO: SeoMeta = {
   title: `Browse Demos - ${SITE_NAME}`,
-  description: `Explore all ${30} MobX Formkit demos organized by category: basics, validation, dynamic data, advanced features, and UI library integrations.`,
+  description: `Explore all ${31} MobX Formkit demos organized by category: basics, validation, dynamic data, advanced features, and UI library integrations.`,
   keywords: `${SITE_KEYWORDS}, form demos, react form examples, mobx form examples`,
   category: 'Browse Demos',
   h1: 'Browse Demos',
@@ -64,6 +64,7 @@ export const ALL_FORM_KEYS: string[] = [
   'validationAsync',
   'validationZod',
   'arrays',
+  'softDelete',
   'nestedFields',
   'dynamicFieldsSelect',
   'interceptors',
@@ -152,6 +153,14 @@ export const SEO_META: Record<string, SeoMeta> = {
     keywords: `${KEYWORDS_BASE}, dynamic form arrays, field arrays, add remove fields, react list form`,
     category: 'Dynamic Data',
     lead: 'Dynamic form arrays with add, remove, and per-item validation. The underlying field list lives in MobX observable state, so the form reactively re-renders as items are added or removed.',
+  },
+  softDelete: {
+    title: 'Soft Delete & Undelete Demo',
+    description:
+      'Soft delete rows in a mobx-formkit array: del() flags saved rows instead of removing them, outputDeletedFields sends them to the API with a destroy flag, and undelete() restores them.',
+    keywords: `${KEYWORDS_BASE}, soft delete, undo delete, destroy flag, rails nested attributes, undelete`,
+    category: 'Dynamic Data',
+    lead: 'Soft delete an array row instead of removing it: del() flags the saved rows, outputDeletedFields emits them as { id, _destroy: true } in form.values(), and undelete() brings them back. Rows without an id are new and get removed for good.',
   },
   nestedFields: {
     title: 'Nested Fields Demo',
