@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" type="text/css" href="/mobx-formkit-demo/assets/static/antd-430c443f.B0dOokR9.css">
+    <link rel="stylesheet" type="text/css" href="/mobx-formkit-demo/assets/static/react-widgets-3f15b932.KzrsUUAn.css">
+    <link rel="stylesheet" type="text/css" href="/mobx-formkit-demo/assets/static/src_style-2dab7823.DcQl7XSg.css">
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Markdown Editor Demo - MobX Formkit Demo</title>
+
+    <meta name="description" content="A markdown editor field with live preview built on mobx-formkit. Demonstrates textarea bindings, live transformation, and a custom preview component.">
+    <meta name="keywords" content="mobx-formkit, react forms, mobx, form validation, markdown editor, textarea binding, live preview">
+    <meta name="author" content="Claudio Savino">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://foxhound87.github.io/mobx-formkit-demo/form/markdown/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MobX Formkit Demo">
+    <meta property="og:title" content="Markdown Editor Demo - MobX Formkit Demo">
+    <meta property="og:description" content="A markdown editor field with live preview built on mobx-formkit. Demonstrates textarea bindings, live transformation, and a custom preview component.">
+    <meta property="og:url" content="https://foxhound87.github.io/mobx-formkit-demo/form/markdown/">
+    <meta property="og:image" content="https://foxhound87.github.io/mobx-formkit-demo/og-image.png">
+    <meta property="og:image:alt" content="Markdown Editor Demo - MobX Formkit Demo">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@mobx_react_form">
+    <meta name="twitter:creator" content="@mobx_react_form">
+    <meta name="twitter:title" content="Markdown Editor Demo - MobX Formkit Demo">
+    <meta name="twitter:description" content="A markdown editor field with live preview built on mobx-formkit. Demonstrates textarea bindings, live transformation, and a custom preview component.">
+    <meta name="twitter:image" content="https://foxhound87.github.io/mobx-formkit-demo/og-image.png">
+    <meta name="twitter:image:alt" content="Markdown Editor Demo - MobX Formkit Demo">
+
+    <script type="application/ld+json">{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebPage&quot;,&quot;name&quot;:&quot;Markdown Editor Demo - MobX Formkit Demo&quot;,&quot;headline&quot;:&quot;Markdown Editor Demo - MobX Formkit Demo&quot;,&quot;description&quot;:&quot;A markdown editor field with live preview built on mobx-formkit. Demonstrates textarea bindings, live transformation, and a custom preview component.&quot;,&quot;url&quot;:&quot;https://foxhound87.github.io/mobx-formkit-demo/form/markdown/&quot;,&quot;inLanguage&quot;:&quot;en&quot;,&quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;Claudio Savino&quot;,&quot;url&quot;:&quot;https://github.com/foxhound87&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;MobX Formkit Demo&quot;,&quot;url&quot;:&quot;https://foxhound87.github.io/mobx-formkit-demo&quot;},&quot;isPartOf&quot;:{&quot;@type&quot;:&quot;WebSite&quot;,&quot;name&quot;:&quot;MobX Formkit Demo&quot;,&quot;url&quot;:&quot;https://foxhound87.github.io/mobx-formkit-demo/&quot;},&quot;mainEntity&quot;:{&quot;@type&quot;:&quot;SoftwareApplication&quot;,&quot;name&quot;:&quot;mobx-formkit&quot;,&quot;applicationCategory&quot;:&quot;DeveloperApplication&quot;,&quot;operatingSystem&quot;:&quot;Any&quot;,&quot;url&quot;:&quot;https://github.com/foxhound87/mobx-formkit&quot;}}</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style">
+  </head>
+  <body>
+    <div id="app"><div id="app-shell"><header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-surface-200 shadow-nav"><div class="px-4 sm:px-6"><div class="flex items-center h-14 gap-2"><a href="/mobx-formkit-demo/" data-vike="false" class="flex items-center gap-3 min-w-0 flex-shrink-0"><div class="w-7 h-7 rounded-lg bg-brand-500 flex items-center justify-center flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-white" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></div><div class="text-left"><h1 class="text-sm font-semibold text-surface-900 leading-tight">MobX Formkit</h1><p class="text-[10px] text-surface-400 leading-tight">Demo</p></div></a><div class="hidden md:flex items-center gap-1 ml-auto" style="margin-right:0"><a href="https://github.com/foxhound87/skills" target="_blank" rel="noopener noreferrer" class="nav-link text-xs" title="AI Agent Skills"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg><span class="hidden lg:inline">Skills</span></a><a href="https://www.npmjs.com/package/mobx-formkit" target="_blank" rel="noopener noreferrer" class="nav-link text-xs" title="NPM"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg><span class="hidden lg:inline">NPM</span><img src="https://img.shields.io/npm/v/mobx-formkit?label=npm&amp;logo=npm&amp;style=flat-square&amp;color=CB3837" alt="npm version" class="hidden lg:inline-block h-4 ml-1"/></a><a href="https://foxhound87.github.io/mobx-formkit" target="_blank" rel="noopener noreferrer" class="nav-link text-xs" title="Docs"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span class="hidden lg:inline">Docs</span></a><a href="https://github.com/foxhound87/mobx-formkit" target="_blank" rel="noopener noreferrer" class="nav-link text-xs" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg><span class="hidden lg:inline">GitHub</span></a></div><button class="md:hidden btn-ghost !px-2 !py-2 ml-auto" aria-label="Toggle menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div></header><aside class="hidden md:flex fixed top-14 left-0 bottom-0 z-30 w-56 flex-col bg-white border-r border-surface-200"><div class="flex-1 overflow-y-auto py-4 px-2"><div class="mb-5"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1.5">Basics</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/login" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in text-surface-400" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg>Login Form</a><a href="/mobx-formkit-demo/form/registerSimple" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus text-surface-400" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg>Registration Form</a></div></div><div class="mb-5"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1.5">Validation</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/validationDvr" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check text-surface-400" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>DVR</a><a href="/mobx-formkit-demo/form/validationVjf" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks text-surface-400" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>VJF</a><a href="/mobx-formkit-demo/form/validationZod" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check text-surface-400" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>ZOD</a><a href="/mobx-formkit-demo/form/validationAsync" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock text-surface-400" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Async</a></div></div><div class="mb-5"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1.5">Dynamic Data</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/arrays" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers text-surface-400" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>Arrays</a><a href="/mobx-formkit-demo/form/nestedFields" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid3x3 lucide-grid-3x3 text-surface-400" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>Nested</a><a href="/mobx-formkit-demo/form/bubbleErrors" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid3x3 lucide-grid-3x3 text-surface-400" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>Bubble Errors</a><a href="/mobx-formkit-demo/form/dynamicFieldsSelect" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list text-surface-400" aria-hidden="true"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg>Dynamic Fields</a></div></div><div class="mb-5"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1.5">Advanced</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/interceptors" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-alert text-surface-400" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>Interceptors</a><a href="/mobx-formkit-demo/form/observers" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye text-surface-400" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>Observers</a><a href="/mobx-formkit-demo/form/composer" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch text-surface-400" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg>Composer</a><a href="/mobx-formkit-demo/form/reactiveComputed" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-variable text-surface-400" aria-hidden="true"><path d="M8 21s-4-3-4-9 4-9 4-9"></path><path d="M16 3s4 3 4 9-4 9-4 9"></path><line x1="15" x2="9" y1="9" y2="15"></line><line x1="9" x2="15" y1="9" y2="15"></line></svg>Reactive Computed</a><a href="/mobx-formkit-demo/form/crossValidation" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch text-surface-400" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg>Cross Validation</a><a href="/mobx-formkit-demo/form/nestedComposition" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers text-surface-400" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>Nested Composition</a><a href="/mobx-formkit-demo/form/wizard" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-arrow-right text-surface-400" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m12 16 4-4-4-4"></path><path d="M8 12h8"></path></svg>Wizard</a><a href="/mobx-formkit-demo/form/bindingsDemo" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code text-surface-400" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>Bindings</a><a href="/mobx-formkit-demo/form/markdown" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Markdown</a><a href="/mobx-formkit-demo/form/fileUpload" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-upload text-surface-400" aria-hidden="true"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>File Upload</a><a href="/mobx-formkit-demo/form/sortableList" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grip-vertical text-surface-400" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg>Sortable List</a></div></div><div class="mb-5"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1.5">UI Libraries</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/registerMaterial" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Material UI</a><a href="/mobx-formkit-demo/form/materialAdvanced" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Material Adv.</a><a href="/mobx-formkit-demo/form/companySimple" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Vanilla</a><a href="/mobx-formkit-demo/form/companyWidgets" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Widgets</a><a href="/mobx-formkit-demo/form/headlessUI" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Headless UI</a><a href="/mobx-formkit-demo/form/antd" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Ant Design</a><a href="/mobx-formkit-demo/form/aria" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>React Aria</a><a href="/mobx-formkit-demo/form/reactSelect" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks text-surface-400" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>React-Select</a><a href="/mobx-formkit-demo/form/reactMultiSelect" data-vike="false" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks text-surface-400" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>React-Multi</a></div></div></div></aside><div class="fixed inset-0 top-14 z-40 bg-surface-900/30 transition-all duration-300 ease-out md:hidden opacity-0 pointer-events-none"></div><div class="fixed top-14 left-0 bottom-0 z-50 w-72 bg-white border-r border-surface-200 shadow-elevated transition-all duration-300 ease-out md:hidden flex flex-col -translate-x-full"><div class="flex-1 overflow-y-auto py-3"><div class="px-3 pt-4 first:pt-0"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1">Basics</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/login" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in text-surface-400" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg>Login Form</a><a href="/mobx-formkit-demo/form/registerSimple" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus text-surface-400" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg>Registration Form</a></div></div><div class="px-3 pt-4 first:pt-0"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1">Validation</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/validationDvr" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check text-surface-400" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>DVR</a><a href="/mobx-formkit-demo/form/validationVjf" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks text-surface-400" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>VJF</a><a href="/mobx-formkit-demo/form/validationZod" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check text-surface-400" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>ZOD</a><a href="/mobx-formkit-demo/form/validationAsync" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock text-surface-400" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Async</a></div></div><div class="px-3 pt-4 first:pt-0"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1">Dynamic Data</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/arrays" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers text-surface-400" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>Arrays</a><a href="/mobx-formkit-demo/form/nestedFields" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid3x3 lucide-grid-3x3 text-surface-400" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>Nested</a><a href="/mobx-formkit-demo/form/bubbleErrors" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid3x3 lucide-grid-3x3 text-surface-400" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>Bubble Errors</a><a href="/mobx-formkit-demo/form/dynamicFieldsSelect" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list text-surface-400" aria-hidden="true"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg>Dynamic Fields</a></div></div><div class="px-3 pt-4 first:pt-0"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1">Advanced</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/interceptors" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-alert text-surface-400" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>Interceptors</a><a href="/mobx-formkit-demo/form/observers" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye text-surface-400" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>Observers</a><a href="/mobx-formkit-demo/form/composer" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch text-surface-400" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg>Composer</a><a href="/mobx-formkit-demo/form/reactiveComputed" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-variable text-surface-400" aria-hidden="true"><path d="M8 21s-4-3-4-9 4-9 4-9"></path><path d="M16 3s4 3 4 9-4 9-4 9"></path><line x1="15" x2="9" y1="9" y2="15"></line><line x1="9" x2="15" y1="9" y2="15"></line></svg>Reactive Computed</a><a href="/mobx-formkit-demo/form/crossValidation" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch text-surface-400" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg>Cross Validation</a><a href="/mobx-formkit-demo/form/nestedComposition" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers text-surface-400" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>Nested Composition</a><a href="/mobx-formkit-demo/form/wizard" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-arrow-right text-surface-400" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m12 16 4-4-4-4"></path><path d="M8 12h8"></path></svg>Wizard</a><a href="/mobx-formkit-demo/form/bindingsDemo" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code text-surface-400" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>Bindings</a><a href="/mobx-formkit-demo/form/markdown" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Markdown</a><a href="/mobx-formkit-demo/form/fileUpload" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-upload text-surface-400" aria-hidden="true"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>File Upload</a><a href="/mobx-formkit-demo/form/sortableList" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grip-vertical text-surface-400" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg>Sortable List</a></div></div><div class="px-3 pt-4 first:pt-0"><p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400 px-3 mb-1">UI Libraries</p><div class="space-y-0.5"><a href="/mobx-formkit-demo/form/registerMaterial" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Material UI</a><a href="/mobx-formkit-demo/form/materialAdvanced" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Material Adv.</a><a href="/mobx-formkit-demo/form/companySimple" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Vanilla</a><a href="/mobx-formkit-demo/form/companyWidgets" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Widgets</a><a href="/mobx-formkit-demo/form/headlessUI" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Headless UI</a><a href="/mobx-formkit-demo/form/antd" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Ant Design</a><a href="/mobx-formkit-demo/form/aria" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-surface-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>React Aria</a><a href="/mobx-formkit-demo/form/reactSelect" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks text-surface-400" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>React-Select</a><a href="/mobx-formkit-demo/form/reactMultiSelect" data-vike="false" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 text-surface-600 hover:text-surface-900 hover:bg-surface-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks text-surface-400" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>React-Multi</a></div></div></div><div class="border-t border-surface-200 px-3 py-3 flex flex-col gap-1"><div class="flex items-center gap-2"><a href="https://foxhound87.github.io/mobx-formkit" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-all duration-150"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg> Docs</a><a href="https://www.npmjs.com/package/mobx-formkit" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-all duration-150"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg> NPM<img src="https://img.shields.io/npm/v/mobx-formkit?label=npm&amp;logo=npm&amp;style=flat-square&amp;color=CB3837" alt="npm version" class="h-4"/></a></div><div class="flex items-center gap-2"><a href="https://github.com/foxhound87/skills" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-all duration-150"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg> Skills</a><a href="https://github.com/foxhound87/mobx-formkit" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-all duration-150"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg> GitHub</a></div></div></div><main class="pt-14 md:pl-56"><div id="page-content" data-section="markdown"><div class="max-w-form mx-auto px-4 sm:px-6 py-8 sm:py-12"><header class="mb-6 sm:mb-8"><span class="inline-block text-[10px] font-semibold uppercase tracking-wider text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full mb-3">Advanced</span><h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-surface-900 leading-tight">Markdown Editor Demo</h1><p class="mt-3 text-sm sm:text-base text-surface-500 leading-relaxed max-w-2xl">A markdown editor field with live preview. The demo shows how to bind a textarea to mobx-formkit and render a transformed preview side-by-side with the editor.</p></header><div><div class="sticky top-14 z-10 bg-white pb-3"><div class="flex flex-wrap items-center gap-1.5"><button class="text-xs font-medium px-3 py-1.5 rounded-md border transition-colors bg-white text-surface-500 border-surface-200 hover:text-surface-700 hover:border-surface-300">Component</button><button class="text-xs font-medium px-3 py-1.5 rounded-md border transition-colors bg-white text-surface-500 border-surface-200 hover:text-surface-700 hover:border-surface-300">Config</button><span class="w-px h-5 bg-surface-200 mx-1"></span><button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono font-medium border transition-all duration-150 cursor-pointer bg-brand-50 text-brand-600 border-brand-200 hover:bg-brand-100 hover:border-brand-300"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code flex-shrink-0" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>SimpleTextarea</button><a href="https://foxhound87.github.io/mobx-formkit/advanced/markdown" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 ml-auto px-2.5 py-1 rounded-md text-xs font-medium border border-surface-200 text-surface-500 hover:text-surface-900 hover:border-surface-300 transition-colors" title="Open official documentation"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Docs</a></div></div><form><div class="card"><div class="card-header"><h2 class="text-lg font-medium text-surface-900">Markdown Editor</h2><p class="text-sm text-surface-500 mt-0.5">Edit markdown with live preview</p></div><div class="card-body"><div class="mb-4"><label for="content--171" class="form-label">Markdown Text</label><textarea class="form-input resize-y min-h-[120px] " id="content--171" name="content" type="text" label="Markdown Text" placeholder="" rows="15" cols="100">An h1 header
+============
+
+Paragraphs are separated by a blank line.
+
+2nd paragraph. *Italic*, **bold**, and `monospace`. Itemized lists
+look like:
+
+  * this one
+  * that one
+  * the other one
+
+Note that --- not considering the asterisk --- the actual text
+content starts at 4-columns in.
+
+&gt; Block quotes are
+&gt; written like so.
+&gt;
+&gt; They can span multiple paragraphs,
+&gt; if you like.
+
+Use 3 dashes for an em-dash. Use 2 dashes for ranges (ex., &quot;it&#x27;s all
+in chapters 12--14&quot;). Three dots ... will be converted to an ellipsis.
+Unicode is supported. ☺
+
+
+
+An h2 header
+------------
+
+Here&#x27;s a numbered list:
+
+ 1. first item
+ 2. second item
+ 3. third item
+
+Note again how the actual text starts at 4 columns in (4 characters
+from the left side). Here&#x27;s a code sample:
+
+    # Let me re-iterate ...
+    for i in 1 .. 10 { do-something(i) }
+
+As you probably guessed, indented 4 spaces. By the way, instead of
+indenting the block, you can use delimited blocks, if you like:
+
+~~~
+define foobar() {
+    print &quot;Welcome to flavor country!&quot;;
+}
+~~~
+
+(which makes copying &amp; pasting easier). You can optionally mark the
+delimited block for Pandoc to syntax highlight it:
+
+~~~python
+import time
+# Quick, count to ten!
+for i in range(10):
+    # (but not *too* quick)
+    time.sleep(0.5)
+    print i
+~~~
+
+
+
+### An h3 header ###
+
+Now a nested list:
+
+ 1. First, get these ingredients:
+
+      * carrots
+      * celery
+      * lentils
+
+ 2. Boil some water.
+
+ 3. Dump everything in the pot and follow
+    this algorithm:
+
+        find wooden spoon
+        uncover pot
+        stir
+        cover pot
+        balance wooden spoon precariously on pot handle
+        wait 10 minutes
+        goto first step (or shut off burner when done)
+
+    Do not bump wooden spoon or it will fall.
+
+Notice again how text always lines up on 4-space indents (including
+that last line which continues item 3 above).
+
+Here&#x27;s a link to [a website](http://foo.bar), to a [local
+doc](local-doc.html), and to a [section heading in the current
+doc](#an-h2-header). Here&#x27;s a footnote [^1].
+
+[^1]: Footnote text goes here.
+
+Tables can look like this:
+
+size  material      color
+----  ------------  ------------
+9     leather       brown
+10    hemp canvas   natural
+11    glass         transparent
+
+Table: Shoes, their sizes, and what they&#x27;re made of
+
+(The above is the caption for the table.) Pandoc also supports
+multi-line tables:
+
+--------  -----------------------
+keyword   text
+--------  -----------------------
+red       Sunsets, apples, and
+          other red or reddish
+          things.
+
+green     Leaves, grass, frogs
+          and other things it&#x27;s
+          not easy being.
+--------  -----------------------
+
+A horizontal rule follows.
+
+***
+
+Here&#x27;s a definition list:
+
+apples
+  : Good for making applesauce.
+oranges
+  : Citrus!
+tomatoes
+  : There&#x27;s no &quot;e&quot; in tomatoe.
+
+Again, text is indented 4 spaces. (Put a blank line between each
+term/definition pair to spread things out more.)
+
+Here&#x27;s a &quot;line block&quot;:
+
+| Line one
+|   Line too
+| Line tree
+
+Inline math equations go in like so: $\omega = d\phi / dt$. Display
+math should get its own line and be put in in double-dollarsigns:
+
+$$I = \int \rho R^{2} dV$$
+
+And note that you can backslash-escape any punctuation characters
+which you wish to be displayed literally, ex.: \`foo\`, \*bar\*, etc.
+</textarea></div><div class="divider"></div><div class="prose prose-sm max-w-none text-surface-700"><h4 class="text-sm font-medium text-surface-500 uppercase tracking-wider mb-3">Preview</h4><h1>An h1 header</h1>
+<p>Paragraphs are separated by a blank line.</p>
+<p>2nd paragraph. <em>Italic</em>, <strong>bold</strong>, and <code>monospace</code>. Itemized lists
+look like:</p>
+<ul>
+<li>this one</li>
+<li>that one</li>
+<li>the other one</li>
+</ul>
+<p>Note that --- not considering the asterisk --- the actual text
+content starts at 4-columns in.</p>
+<blockquote>
+<p>Block quotes are
+written like so.</p>
+<p>They can span multiple paragraphs,
+if you like.</p>
+</blockquote>
+<p>Use 3 dashes for an em-dash. Use 2 dashes for ranges (ex., &quot;it&#x27;s all
+in chapters 12--14&quot;). Three dots ... will be converted to an ellipsis.
+Unicode is supported. ☺</p>
+<h2>An h2 header</h2>
+<p>Here&#x27;s a numbered list:</p>
+<ol>
+<li>first item</li>
+<li>second item</li>
+<li>third item</li>
+</ol>
+<p>Note again how the actual text starts at 4 columns in (4 characters
+from the left side). Here&#x27;s a code sample:</p>
+<pre><code># Let me re-iterate ...
+for i in 1 .. 10 { do-something(i) }
+</code></pre>
+<p>As you probably guessed, indented 4 spaces. By the way, instead of
+indenting the block, you can use delimited blocks, if you like:</p>
+<pre><code>define foobar() {
+    print &quot;Welcome to flavor country!&quot;;
+}
+</code></pre>
+<p>(which makes copying &amp; pasting easier). You can optionally mark the
+delimited block for Pandoc to syntax highlight it:</p>
+<pre><code class="language-python">import time
+# Quick, count to ten!
+for i in range(10):
+    # (but not *too* quick)
+    time.sleep(0.5)
+    print i
+</code></pre>
+<h3>An h3 header</h3>
+<p>Now a nested list:</p>
+<ol>
+<li>
+<p>First, get these ingredients:</p>
+<ul>
+<li>carrots</li>
+<li>celery</li>
+<li>lentils</li>
+</ul>
+</li>
+<li>
+<p>Boil some water.</p>
+</li>
+<li>
+<p>Dump everything in the pot and follow
+this algorithm:</p>
+<pre><code>find wooden spoon
+uncover pot
+stir
+cover pot
+balance wooden spoon precariously on pot handle
+wait 10 minutes
+goto first step (or shut off burner when done)
+</code></pre>
+<p>Do not bump wooden spoon or it will fall.</p>
+</li>
+</ol>
+<p>Notice again how text always lines up on 4-space indents (including
+that last line which continues item 3 above).</p>
+<p>Here&#x27;s a link to <a href="http://foo.bar">a website</a>, to a <a href="local-doc.html">local
+doc</a>, and to a <a href="#an-h2-header">section heading in the current
+doc</a>. Here&#x27;s a footnote [^1].</p>
+<p>[^1]: Footnote text goes here.</p>
+<p>Tables can look like this:</p>
+<p>size  material      color</p>
+<hr/>
+<p>9     leather       brown
+10    hemp canvas   natural
+11    glass         transparent</p>
+<p>Table: Shoes, their sizes, and what they&#x27;re made of</p>
+<p>(The above is the caption for the table.) Pandoc also supports
+multi-line tables:</p>
+<hr/>
+<p>keyword   text</p>
+<hr/>
+<p>red       Sunsets, apples, and
+other red or reddish
+things.</p>
+<p>green     Leaves, grass, frogs
+and other things it&#x27;s
+not easy being.</p>
+<hr/>
+<p>A horizontal rule follows.</p>
+<hr/>
+<p>Here&#x27;s a definition list:</p>
+<p>apples
+: Good for making applesauce.
+oranges
+: Citrus!
+tomatoes
+: There&#x27;s no &quot;e&quot; in tomatoe.</p>
+<p>Again, text is indented 4 spaces. (Put a blank line between each
+term/definition pair to spread things out more.)</p>
+<p>Here&#x27;s a &quot;line block&quot;:</p>
+<p>| Line one
+|   Line too
+| Line tree</p>
+<p>Inline math equations go in like so: $\omega = d\phi / dt$. Display
+math should get its own line and be put in in double-dollarsigns:</p>
+<p>$$I = \int \rho R^{2} dV$$</p>
+<p>And note that you can backslash-escape any punctuation characters
+which you wish to be displayed literally, ex.: `foo`, *bar*, etc.</p></div></div><div class="card-footer"><div class="flex flex-wrap items-center gap-3 mt-6 pt-4 border-t border-surface-200"><button type="submit" class="btn-primary"><span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dot" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle></svg> Submit</span></button><style data-emotion="css 1e2dcm1">.css-1e2dcm1{z-index:1500;pointer-events:none;}</style><style data-emotion="css okvapm">.css-okvapm{z-index:1500;pointer-events:none;}</style><button type="button" class="btn-ghost" aria-label="Clear"><span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eraser" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"></path><path d="m5.082 11.09 8.828 8.828"></path></svg><span>Clear</span></span></button><style data-emotion="css 1e2dcm1">.css-1e2dcm1{z-index:1500;pointer-events:none;}</style><style data-emotion="css okvapm">.css-okvapm{z-index:1500;pointer-events:none;}</style><button type="button" class="btn-ghost" aria-label="Reset"><span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg><span>Reset</span></span></button><style data-emotion="css 1e2dcm1">.css-1e2dcm1{z-index:1500;pointer-events:none;}</style><style data-emotion="css okvapm">.css-okvapm{z-index:1500;pointer-events:none;}</style></div></div></div></form></div></div></div><footer class="text-center py-6 text-xs text-surface-400 border-t border-surface-200 mt-12">Powered by<!-- --> <a href="https://github.com/foxhound87/mobx-formkit" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 underline underline-offset-2">mobx-formkit</a></footer></main></div></div>
+    <script id="vike_pageContext" type="application/json">{"pageId":"\\\/pages\\\/form\\\/@section","routeParams":{"section":"markdown"}}</script>
+    <script id="vike_globalContext" type="application/json">{}</script>
+    <script src="/mobx-formkit-demo/assets/entries/entry-server-routing.BjwHEOA6.js" type="module" async></script>
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/entries/pages_form_-section.zJT4zd-W.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CMxvf4Kt.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CSDnj-KN.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-D_Y8IfKd2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BC7CMjev.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-D0R3Gyf7.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-GVe85EKS.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DNXoAqZY2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DThnT7lI.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CMddZvFd2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DXd2XovZ.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-vpQLpaWL.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BxFbFQYc.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CRUJ8gCi.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CKtypK4l.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-B5x1svOB.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BnRb8UVT2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CvnZOc6U2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-B1zIol9r2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DQqbHCaS2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Cssq1hj92.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-5q1t2RS72.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CPhvbVVG2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-B9zT9Gbd2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Cdl9gtEq2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-C9-yCy3m2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DmRUdtTW2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DMyvlBOr.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-B7BTS4DC.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-D3ilLzO4.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Bsxoje9v.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BAda8eyH2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DvN5Vc31.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Bjgtg2uC.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CrMrqKv42.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-vpSwlTmZ.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CG46uxDn.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Dqr-XwTJ2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-D8Azmw2q2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-D8RrdzAb2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-e8ABJp5R2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BZSbh4br2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-By-WRfpp2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Dn4uXr3d2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-k7q8LF7G.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CDK8Z6ST2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BVi-_0am.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DpS2T_Jw.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-c3TQ9xwH.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-qLZlD4Ds.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-cAy08ZHH.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-D9zfhx0w.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CPyd9baw.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CrZnDUr7.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Clhh2dnA.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DFJlJW5i.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Dwg_mUfi2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-D7yiBdqG2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BQvksLGD2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CgtLOUFM2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-C_OW85N3.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-ClhWs77i.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BsgGhByX.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-Bu3CUVbb.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-_CILS8KT.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-D1kVlHXQ.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DjspRmcz2.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-5nE0zyGN.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BijAy5ct.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-BtC6V3ZE.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CJwpUoxc.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CfEvuPdS.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CaycVeZf.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-CHAZxh_h.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-HdOAmo7Y.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-DPKiaJPM.js" as="script" type="text/javascript">
+    <link rel="modulepreload" href="/mobx-formkit-demo/assets/chunks/chunk-oucMappI.js" as="script" type="text/javascript">
+  </body>
+</html>
