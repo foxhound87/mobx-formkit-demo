@@ -31,6 +31,7 @@ const DOCS_URLS: Record<string, string> = {
   // Fields
   nestedFields: `${DOCS_BASE}/fields/#nested-unified-mode`,
   softDelete: `${DOCS_BASE}/actions/add-del#soft-delete`,
+  softDeleteTimestamp: `${DOCS_BASE}/actions/add-del#sending-deleted-rows-to-the-api`,
   // Advanced
   interceptors: `${DOCS_BASE}/advanced/interceptors`,
   observers: `${DOCS_BASE}/advanced/observers`,
@@ -61,6 +62,7 @@ const inputComponents = {
   // Dynamic Data
   arrays: ['SimpleInput'],
   softDelete: ['SimpleInput'],
+  softDeleteTimestamp: ['SimpleInput'],
   nestedFields: ['SimpleInput', 'NestedHobbyInput'],
   bubbleErrors: ['SimpleInput', 'NestedHobbyInput'],
   dynamicFieldsSelect: [],
@@ -134,6 +136,7 @@ export const loadComponentSource = (key) => {
     // Dynamic Data
     arrays: () => component('FormArrays'),
     softDelete: () => component('FormSoftDelete'),
+    softDeleteTimestamp: () => component('FormSoftDeleteTimestamp'),
     nestedFields: () => component('FormWithNestedFields'),
     bubbleErrors: () => component('FormBubbleErrors'),
     dynamicFieldsSelect: () => component('FormDynamicFieldsSelect'),
@@ -178,6 +181,7 @@ export const loadConfigSource = (key) => {
     // Dynamic Data
     arrays: () => config('arrays'),
     softDelete: () => config('softDelete'),
+    softDeleteTimestamp: () => config('softDeleteTimestamp'),
     nestedFields: () => config('nestedFields'),
     bubbleErrors: () => config('nestedFields'),
     dynamicFieldsSelect: () => config('dynamicFieldsSelect'),
