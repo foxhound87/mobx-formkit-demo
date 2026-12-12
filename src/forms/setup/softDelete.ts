@@ -31,9 +31,19 @@ const placeholders = {
   'rows[].name': 'Enter the task name',
 };
 
+const options = {
+  rows: {
+    // saved rows are flagged, new rows are removed
+    softDelete: (row) => !!row.$('id').value,
+    // the flagged rows are sent to the API with a destroy flag
+    outputDeletedFields: (row) => ({ id: row.$('id').value, _destroy: true }),
+  },
+};
+
 export default {
   fields,
   values,
   labels,
   placeholders,
+  options,
 };

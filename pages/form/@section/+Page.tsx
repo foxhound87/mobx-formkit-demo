@@ -7,6 +7,7 @@ import FormValidationZod from '../../../src/components/forms/FormValidationZod';
 import FormValidationAsync from '../../../src/components/forms/FormValidationAsync';
 import FormArrays from '../../../src/components/forms/FormArrays';
 import FormSoftDelete from '../../../src/components/forms/FormSoftDelete';
+import FormSoftDeleteTimestamp from '../../../src/components/forms/FormSoftDeleteTimestamp';
 import FormWithNestedFields from '../../../src/components/forms/FormWithNestedFields';
 import FormDynamicFieldsSelect from '../../../src/components/forms/FormDynamicFieldsSelect';
 import FormInterceptors from '../../../src/components/forms/FormInterceptors';
@@ -44,6 +45,7 @@ const formComponents = {
   validationAsync: FormValidationAsync,
   arrays: FormArrays,
   softDelete: FormSoftDelete,
+  softDeleteTimestamp: FormSoftDeleteTimestamp,
   nestedFields: FormWithNestedFields,
   dynamicFieldsSelect: FormDynamicFieldsSelect,
   interceptors: FormInterceptors,
